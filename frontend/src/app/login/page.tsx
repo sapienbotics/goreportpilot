@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/client'
+import { classifySignInError, SIGN_IN_MESSAGES } from '@/lib/auth-errors'
 import { Logo } from '@/components/ui/Logo'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -53,7 +54,13 @@ function LoginForm() {
     })
 
     if (error) {
-      setError('root', { message: 'Invalid email or password. Please try again.' })
+      // Only a definite invalid_credentials answer may say the password is wrong.
+      const failure = classifySignInError(error)
+      if (failure === 'email_not_confirmed') {
+        setLastEmail(data.email)
+        setShowResendConfirmation(true)
+      }
+      setError('root', { message: SIGN_IN_MESSAGES[failure] })
       return
     }
 
