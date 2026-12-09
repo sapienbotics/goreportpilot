@@ -20,3 +20,9 @@ Razorpay (account with approved website goreportpilot.com) needs the site live b
 
 ## Consequence
 Marketing, pricing and legal pages work. Sign-up, login, dashboard, reports, shared links and Razorpay checkout need: Supabase (URL + anon key + service key, migrations), backend host (Docker with LibreOffice), OPENAI_API_KEY, TOKEN_ENCRYPTION_KEY, Google/Meta OAuth secrets, Razorpay keys + webhook secret, RESEND_API_KEY. Secrets are entered by the user in the host dashboards only.
+
+## 9 Dec 2026 ~09:30 UTC — domain live
+- User added both `_vercel` TXT records at Namecheap; both domains verified in Vercel.
+- Real browser (Playwright): goreportpilot.com /, /pricing, /terms, /refund, /privacy, /contact load the new deployment; www 308s to apex.
+- Plain curl from the cloud container gets Vercel's "Security Checkpoint" (403 challenge) on most requests; real browsers pass. Whether Razorpay's automated checks hit it is unverified.
+- Open: sign-up/login decision (backend and database are gone).
