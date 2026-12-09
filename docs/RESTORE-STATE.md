@@ -26,3 +26,6 @@ Marketing, pricing and legal pages work. Sign-up, login, dashboard, reports, sha
 - Real browser (Playwright): goreportpilot.com /, /pricing, /terms, /refund, /privacy, /contact load the new deployment; www 308s to apex.
 - Plain curl from the cloud container gets Vercel's "Security Checkpoint" (403 challenge) on most requests; real browsers pass. Whether Razorpay's automated checks hit it is unverified.
 - Open: sign-up/login decision (backend and database are gone).
+
+## 9 Dec 2026 ~09:30 UTC — decision: leave as is
+- User chose no notice: sign-up/login forms stay as they are (they fail without a backend). No further changes. Work closed.
